@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desk Buddy</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='16' fill='%232a261f'/><circle cx='16' cy='10' r='4' fill='%23fdfbf7'/><path d='M9 26c0-6 3-9 7-9s7 3 7 9' stroke='%23fdfbf7' stroke-width='3' fill='none' stroke-linecap='round'/></svg>">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="brand-bg"/><circle cx="16" cy="10" r="4" fill="#fff"/><path d="M9 26c0-6 3-9 7-9s7 3 7 9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      <span>Desk Buddy</span>
+    </div>
+    <div class="pills">
+      <button id="laya-pill" class="pill" title="Click to check Ollama again"><span class="dot"></span><span id="laya-label">Laya</span></button>
+      <span id="fps-pill" class="pill muted">camera</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage">
+      <div class="video-wrap">
+        <video id="video" playsinline muted aria-label="Webcam preview"></video>
+        <canvas id="overlay" aria-hidden="true"></canvas>
+        <div id="badge" class="badge">Starting…</div>
+        <div id="calib-overlay" class="overlay" hidden>
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" class="ring-track"/>
+            <circle cx="60" cy="60" r="52" class="ring-fill" id="ring-fill"/>
+          </svg>
+          <p id="calib-title" class="overlay-title">Sit up straight</p>
+          <p id="calib-sub" class="overlay-sub">Look at your screen, as you would while working.</p>
+        </div>
+        <div id="cam-overlay" class="overlay" hidden>
+          <p id="cam-title" class="overlay-title">Turn on your camera</p>
+          <p id="cam-text" class="overlay-sub">Desk Buddy runs pose detection in this page. Video never leaves
+            your browser; only body landmark positions go to the Desk Buddy server.</p>
+          <button id="cam-start" class="btn primary" hidden>Turn on camera</button>
+        </div>
+      </div>
+
+      <p id="recal-banner" class="banner" hidden>New day: sit up straight and press <b>Recalibrate</b> before you
+        start, in case your chair or camera moved.</p>
+      <div class="controls">
+        <button id="calibrate" class="btn primary">Calibrate</button>
+        <button id="pause" class="btn">Pause</button>
+        <button id="test-alert" class="btn ghost">Test reminder</button>
+        <button id="enable-alerts" class="btn" hidden>Turn on alerts</button>
+      </div>
+      <p class="hint">The white circle marks where your head was when you calibrated. Your skeleton turns
+        amber when your posture slips and violet when you pick up your phone. Keep this tab open while you
+        work; it can be in the background.</p>
+
+      <details class="card settings" id="settings">
+        <summary><h2>Settings</h2></summary>
+        <form id="settings-form" autocomplete="off">
+          <label class="field">
+            <span>Slouch reminder after <output id="o-slouch">20 s</output></span>
+            <input type="range" name="slouch_delay_s" min="5" max="120" step="5">
+          </label>
+          <label class="field">
+            <span>Phone reminder after <output id="o-phone">30 s</output></span>
+            <input type="range" name="phone_delay_s" min="10" max="300" step="10">
+          </label>
+          <label class="field">
+            <span>Repeat reminders every <output id="o-cooldown">2 min</output></span>
+            <input type="range" name="alert_cooldown_s" min="30" max="600" step="30">
+          </label>
+          <label class="field">
+            <span>Ignore corrections shorter than <output id="o-grace">3 s</output></span>
+            <input type="range" name="grace_s" min="0" max="10" step="1">
+          </label>
+          <div class="field">
+            <span>Sensitivity</span>
+            <div class="segmented" role="radiogroup">
+              <label><input type="radio" name="sensitivity" value="low"><span>Low</span></label>
+              <label><input type="radio" name="sensitivity" value="medium"><span>Medium</span></label>
+              <label><input type="radio" name="sensitivity" value="high"><span>High</span></label>
+            </div>
+          </div>
+          <label class="toggle"><input type="checkbox" name="detect_phone"><span>Detect phone use</span></label>
+          <label class="toggle"><input type="checkbox" name="notify_desktop"><span>Desktop notifications</span></label>
+          <label class="toggle"><input type="checkbox" name="notify_sound"><span>Play a sound</span></label>
+          <p id="alert-access" class="small muted"></p>
+          <label class="field inline">
+            <span>Sound</span>
+            <select name="sound_name" id="sound-select"></select>
+          </label>
+          <label class="field inline">
+            <span>Camera</span>
+            <select id="camera-select"><option value="">Default camera</option></select>
+          </label>
+          <div class="field inline">
+            <span>Demo with a video file</span>
+            <span class="file-actions">
+              <label class="btn small-btn">Choose…<input type="file" id="video-file" accept="video/*" hidden></label>
+              <button type="button" id="use-camera" class="btn small-btn" hidden>Use camera</button>
+            </span>
+          </div>
+          <p id="settings-lock" class="small muted" hidden>Settings are fixed during this study session.</p>
+          <p id="settings-msg" class="small muted"></p>
+        </form>
+      </details>
+    </section>
+
+    <aside class="side">
+      <div class="card study-card" id="study-card" hidden>
+        <h2>Study</h2>
+        <p class="small">You're taking part as <b id="study-id"></b>. Desk Buddy is saving your study data.</p>
+        <details class="small">
+          <summary>What's saved</summary>
+          <div class="notice"></div>
+        </details>
+        <div class="study-actions">
+          <a class="btn small-btn" href="/api/study/export" download>Download my data</a>
+          <button id="study-leave" class="btn small-btn">Leave study</button>
+          <button id="study-delete" class="btn small-btn danger">Delete my data</button>
+        </div>
+      </div>
+
+      <div class="card status-card" id="status-card" data-tone="idle">
+        <div class="status-head">
+          <span class="status-dot"></span>
+          <div>
+            <div id="status-title" class="status-title">Starting…</div>
+            <div id="status-sub" class="status-sub"></div>
+          </div>
+        </div>
+        <div class="meter" id="posture-meter">
+          <div class="meter-label"><span>Posture</span><span id="posture-time">–</span></div>
+          <div class="bar"><div class="bar-fill" id="posture-bar"></div></div>
+        </div>
+        <div class="meter" id="phone-meter">
+          <div class="meter-label"><span>Phone</span><span id="phone-time">–</span></div>
+          <div class="bar"><div class="bar-fill phone" id="phone-bar"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>What Laya sees</h2><span id="source" class="muted small"></span></div>
+        <p id="posture-text" class="observation">Waiting for a reading…</p>
+        <div id="probs" class="probs"></div>
+        <p id="phone-text" class="observation"></p>
+        <div id="phone-prob" class="probs"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>This session</h2><button id="reset-stats" class="link">Reset</button></div>
+        <div class="stats">
+          <div class="stat"><div class="stat-value" id="stat-good">–</div><div class="stat-label">Good posture</div></div>
+          <div class="stat"><div class="stat-value" id="stat-monitored">0s</div><div class="stat-label">Monitored</div></div>
+          <div class="stat"><div class="stat-value" id="stat-palerts">0</div><div class="stat-label">Posture reminders</div></div>
+          <div class="stat"><div class="stat-value" id="stat-pickups">0</div><div class="stat-label">Phone pickups</div></div>
+          <div class="stat"><div class="stat-value" id="stat-phone">0s</div><div class="stat-label">Phone time</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Recent reminders</h2>
+        <ul id="alerts" class="alerts"><li class="muted">None yet.</li></ul>
+      </div>
+
+    </aside>
+  </main>
+
+  <div id="consent" class="sheet" role="dialog" aria-modal="true" aria-labelledby="consent-title" hidden>
+    <div class="card sheet-card">
+      <h2 id="consent-title">Join the Desk Buddy study</h2>
+      <div class="notice"></div>
+      <p id="consent-msg" class="small error-text"></p>
+      <div class="controls">
+        <button id="consent-join" class="btn primary">Join the study</button>
+        <button id="consent-cancel" class="btn ghost">Not now</button>
+      </div>
+    </div>
+  </div>
+
+  <template id="notice-text">
+    <p>While you're in the study, Desk Buddy saves this to the study server about once a second: your posture
+      status, how far you are from your calibrated position (as numbers), whether a phone is in your hands, and
+      which part of Desk Buddy made each decision. It also saves the reminders you get, your answers to "Was
+      this right?", when you pause, and settings you change.</p>
+    <p><b>It never saves video, pictures, or the positions of your body points.</b></p>
+    <p>You can download your data, leave the study, or delete all of it, from every day you took part, at any
+      time from the Study card on this page.</p>
+  </template>
+
+  <div id="study-cover" class="cover" hidden>
+    <div class="cover-card">
+      <p class="overlay-title">Study session in progress</p>
+      <p class="overlay-sub">Keep this tab open and keep working in your other window. Reminders still reach
+        you as usual.</p>
+      <div id="cover-reminder" class="cover-reminder"></div>
+      <button id="cover-pause" class="btn">Pause</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

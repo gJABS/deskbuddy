@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Desk Buddy research</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='16' fill='%232a261f'/><circle cx='16' cy='10' r='4' fill='%23fdfbf7'/><path d='M9 26c0-6 3-9 7-9s7 3 7 9' stroke='%23fdfbf7' stroke-width='3' fill='none' stroke-linecap='round'/></svg>">
+</head>
+<body class="research">
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="brand-bg"/><circle cx="16" cy="10" r="4" fill="#fff"/><path d="M9 26c0-6 3-9 7-9s7 3 7 9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      <span>Desk Buddy research</span>
+    </div>
+    <nav id="nav" class="nav" aria-label="Research" hidden>
+      <a href="#/" data-nav="participants">Participants</a>
+      <a href="#/setup" data-nav="setup">Study setup</a>
+    </nav>
+    <button id="logout" class="btn small-btn ghost" hidden>Log out</button>
+  </header>
+
+  <main class="page">
+    <section id="view-login" class="view narrow" hidden>
+      <h1 tabindex="-1">Log in</h1>
+      <form id="login-form" class="card stack">
+        <label class="field"><span>Research key</span>
+          <input id="login-key" type="password" autocomplete="current-password" required></label>
+        <p class="hint">The key the server was started with. Use your own device, not a participant's
+          computer: you stay logged in here for 12 hours.</p>
+        <p id="login-msg" class="error-text" role="alert"></p>
+        <div><button class="btn primary">Log in</button></div>
+      </form>
+    </section>
+
+    <section id="view-participants" class="view" hidden>
+      <div class="view-head">
+        <h1 tabindex="-1">Participants</h1>
+        <button id="add-open" class="btn primary">Add participant</button>
+      </div>
+      <form id="add-form" class="card stack" hidden>
+        <label class="field"><span>Participant ID</span>
+          <input id="add-id" maxlength="32" pattern="[A-Za-z0-9_\-]{1,32}" autocomplete="off"
+            title="Letters, numbers, - or _"></label>
+        <p class="hint">Letters, numbers, - or _. The next free ID is filled in for you.</p>
+        <div class="row">
+          <button class="btn primary">Add and get the invite link</button>
+          <button type="button" id="add-cancel" class="btn ghost">Cancel</button>
+        </div>
+      </form>
+      <ul id="plist" class="plist card"></ul>
+      <details id="withdrawn" class="folded" hidden>
+        <summary></summary>
+        <ul id="wlist" class="plist card"></ul>
+      </details>
+      <div class="card stack">
+        <h2>Everyone's data</h2>
+        <p class="hint">A zip with every participant's tables and combined ones for the analysis.
+          docs/STUDY.md explains each column.</p>
+        <div><a class="btn" href="/api/research/export" download>Download all data</a></div>
+      </div>
+    </section>
+
+    <section id="view-participant" class="view" hidden>
+      <a href="#/" class="back">All participants</a>
+      <div class="view-head">
+        <h1 id="p-title" tabindex="-1"></h1>
+        <span id="p-chip" class="chip"></span>
+      </div>
+      <nav class="tabs" aria-label="Participant">
+        <a data-tab="session">Session</a><a data-tab="plan">Plan</a><a data-tab="results">Results</a>
+      </nav>
+
+      <div id="tab-session" class="tab-panel">
+        <div id="invite-card" class="card stack" hidden>
+          <h2>Send the invite</h2>
+          <p><span class="p-id"></span> hasn't joined yet. Open this link on their computer, or send it to
+            them. It only works for <span class="p-id"></span>.</p>
+          <div class="copy-row"><input class="invite" readonly aria-label="Invite link">
+            <button type="button" class="btn copy-invite">Copy</button></div>
+        </div>
+        <div class="session-grid">
+          <div class="session-main">
+            <div id="block-panel" class="block-panel" aria-live="polite"></div>
+            <form id="note-form" class="card stack">
+              <h2>Add a note</h2>
+              <div class="chips" role="group" aria-label="Quick notes">
+                <button type="button" class="chip-btn">Sync clap</button>
+                <button type="button" class="chip-btn">Phone call</button>
+                <button type="button" class="chip-btn">Left the room</button>
+                <button type="button" class="chip-btn">Survey handed over</button>
+              </div>
+              <div class="copy-row">
+                <input id="note-text" maxlength="500" aria-label="Note" placeholder="Or write your own">
+                <button class="btn">Add note</button>
+              </div>
+              <p class="hint">Notes go into the log with the time, for example to line up a video.</p>
+            </form>
+          </div>
+          <div class="session-side">
+            <div class="card">
+              <h2>Ready?</h2>
+              <ul id="ready" class="checklist"></ul>
+            </div>
+            <div class="card">
+              <h2>Lab order</h2>
+              <ol id="order-steps" class="steps"></ol>
+              <p id="today-note" class="hint"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-plan" class="tab-panel" hidden>
+        <form id="plan-form" class="stack">
+          <div class="card stack">
+            <h2>Lab order</h2>
+            <p class="hint">The conditions to run in the lab, in order. Start uses the first one not done yet.</p>
+            <ol id="order-edit" class="order-edit"></ol>
+            <div><button type="button" id="order-add" class="btn">Add a condition</button></div>
+          </div>
+          <div class="card stack">
+            <h2>Field schedule</h2>
+            <p class="hint">For out-of-lab days. On each day, a block for that condition starts on its own
+              while Desk Buddy is open, by the participant's local date. Ending a block stops the schedule
+              until the next day.</p>
+            <div id="sched-rows" class="sched-rows"></div>
+            <div><button type="button" id="sched-add" class="btn">Add a day</button></div>
+            <details class="folded">
+              <summary>Fill several days at once</summary>
+              <div class="fields">
+                <label class="field"><span>First day</span><input id="fill-start" type="date"></label>
+                <label class="field"><span>Number of days</span><input id="fill-days" type="number" min="1" max="60" value="4"></label>
+                <label class="field"><span>Alternate between</span><select id="fill-a"></select></label>
+                <label class="field"><span>and</span><select id="fill-b"></select></label>
+              </div>
+              <label class="toggle"><input id="fill-weekdays" type="checkbox" checked><span>Weekdays only</span></label>
+              <p class="hint">Start every other participant with the other condition, so field days are
+                counterbalanced too. The order is suggested for you.</p>
+              <div><button type="button" id="fill" class="btn">Fill the schedule</button></div>
+            </details>
+          </div>
+          <div class="savebar"><button class="btn primary">Save plan</button></div>
+        </form>
+      </div>
+
+      <div id="tab-results" class="tab-panel" hidden>
+        <div class="card stack">
+          <div class="card-head"><h2>Is it helping?</h2>
+            <button type="button" id="refresh-results" class="btn small-btn">Refresh</button></div>
+          <div id="effect" aria-live="polite"></div>
+        </div>
+        <div class="card stack">
+          <div class="card-head"><h2>Summary</h2>
+            <select id="summary-scope" aria-label="Group the summary by">
+              <option value="block">By block</option><option value="condition">By condition</option>
+              <option value="day">By day</option><option value="visit">By visit</option>
+            </select>
+          </div>
+          <div id="summary"></div>
+        </div>
+        <div class="card stack">
+          <h2>Data</h2>
+          <div><a id="p-download" class="btn" download>Download this participant's data</a></div>
+        </div>
+        <div class="card stack danger-zone">
+          <h2>Delete participant</h2>
+          <p class="hint">Removes their log for good and stops their invite link. The ID stays reserved.</p>
+          <div><button type="button" id="p-delete" class="btn danger">Delete participant</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-setup" class="view" hidden>
+      <div class="view-head"><h1 tabindex="-1">Study setup</h1></div>
+      <p class="lede">Each condition decides how Desk Buddy behaves during a block. Changes apply to blocks
+        started after you save, and every block's log keeps the settings it actually used.</p>
+      <p id="template-note" class="banner" hidden>This is the starter template. Set the conditions after the
+        pilot, then save.</p>
+      <details class="folded explain">
+        <summary>What the switches do</summary>
+        <dl class="defs">
+          <dt>Send reminders</dt><dd>Off makes a "reminders off" condition: reminders are logged at the moment
+            they would fire, but not sent. That moment is the control for "Is it helping?".</dd>
+          <dt>Cover the page</dt><dd>Covers Desk Buddy's page with "Study session in progress", hiding live
+            posture feedback, so reminders are the only feedback.</dd>
+          <dt>Ask "Was this right?"</dt><dd>Adds Yes / No under each reminder. The answers are labels for the analysis.</dd>
+          <dt>Lock settings</dt><dd>The participant can't change their settings during the block.</dd>
+          <dt>Timings</dt><dd>Applied when a block starts and put back when it ends. Leave one blank to keep the
+            participant's own setting.</dd>
+        </dl>
+      </details>
+      <form id="setup-form" class="stack">
+        <div id="conditions" class="conditions"></div>
+        <div><button type="button" id="add-condition" class="btn">Add a condition</button></div>
+        <div class="card stack">
+          <h2>Analysis</h2>
+          <p class="hint">These only change how summaries and downloads are calculated, so you can change them any time.</p>
+          <div class="fields">
+            <div class="stack">
+              <label class="field"><span>Count an episode as sustained after (s)</span>
+                <input id="reference_episode_s" type="number" min="1" step="1" required></label>
+              <p class="hint">The same for every condition, so sparse and frequent are compared fairly.</p>
+            </div>
+            <div class="stack">
+              <label class="field"><span>Count as corrected within (s) of a reminder</span>
+                <input id="response_window_s" type="number" min="1" step="1" required></label>
+              <p class="hint">For "Is it helping?": the share of episodes fixed this soon after a reminder.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card stack">
+          <h2>Options</h2>
+          <label class="toggle"><input id="recalibrate_daily" type="checkbox"><span>Ask participants to
+            recalibrate on a new day</span></label>
+          <label class="toggle"><input id="ask_feedback_outside_blocks" type="checkbox"><span>Ask "Was this
+            right?" about reminders outside blocks</span></label>
+        </div>
+        <div id="setup-savebar" class="savebar sticky" hidden>
+          <span>You have unsaved changes.</span>
+          <button type="button" id="setup-discard" class="btn ghost">Discard</button>
+          <button class="btn primary">Save study setup</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <template id="condition-card">
+    <fieldset class="card condition stack">
+      <legend class="sr-only">Condition</legend>
+      <div class="condition-head">
+        <label class="field grow"><span>Condition name</span><input data-name maxlength="32" required
+          pattern="[A-Za-z0-9_\-]{1,32}" title="Letters, numbers, - or _"></label>
+        <button type="button" class="btn small-btn ghost" data-remove>Remove</button>
+      </div>
+      <div class="switches">
+        <label class="toggle"><input type="checkbox" data-switch="reminders"><span>Send reminders</span></label>
+        <label class="toggle"><input type="checkbox" data-switch="cover_page"><span>Cover the page</span></label>
+        <label class="toggle"><input type="checkbox" data-switch="ask_feedback"><span>Ask "Was this right?"</span></label>
+        <label class="toggle"><input type="checkbox" data-switch="lock_settings"><span>Lock settings</span></label>
+      </div>
+      <div class="fields">
+        <label class="field"><span>Slouch reminder after (s)</span><input type="number" min="0" step="any" data-setting="slouch_delay_s"></label>
+        <label class="field"><span>Phone reminder after (s)</span><input type="number" min="0" step="any" data-setting="phone_delay_s"></label>
+        <label class="field"><span>Repeat reminders every (s)</span><input type="number" min="0" step="any" data-setting="alert_cooldown_s"></label>
+        <label class="field"><span>Ignore corrections shorter than (s)</span><input type="number" min="0" step="any" data-setting="grace_s"></label>
+      </div>
+      <details class="folded">
+        <summary>More settings</summary>
+        <div class="fields">
+          <label class="field"><span>Sensitivity</span><select data-setting="sensitivity">
+            <option value="">Participant's own</option><option value="low">Low</option>
+            <option value="medium">Medium</option><option value="high">High</option></select></label>
+          <label class="field"><span>Detect phone use</span><select data-setting="detect_phone" data-bool>
+            <option value="">Participant's own</option><option value="true">On</option><option value="false">Off</option></select></label>
+          <label class="field"><span>Desktop notifications</span><select data-setting="notify_desktop" data-bool>
+            <option value="">Participant's own</option><option value="true">On</option><option value="false">Off</option></select></label>
+          <label class="field"><span>Sound</span><select data-setting="notify_sound" data-bool>
+            <option value="">Participant's own</option><option value="true">On</option><option value="false">Off</option></select></label>
+        </div>
+      </details>
+    </fieldset>
+  </template>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/static/research.js"></script>
+</body>
+</html>

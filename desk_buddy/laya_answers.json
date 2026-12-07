@@ -1,0 +1,234 @@
+{
+  "fingerprint": "5d0a11bc9edc66794fd50a58ba80e1aa693918b373dc6a9e34fbeef85f4f40ed",
+  "model": "laya:latest",
+  "model_digest": "1c38facaf300",
+  "ollama_version": "0.40.12",
+  "posture": {
+    "The person's head is at its normal upright height. They are sitting at their usual distance from the screen. Their shoulders are level.": {
+      "choice": "upright",
+      "probabilities": {
+        "upright": 0.7217020059822395,
+        "slouching": 0.11498965854107268,
+        "leaning_in": 0.08226073771098077,
+        "tilted": 0.08104759776570684
+      }
+    },
+    "The person's head is at its normal upright height. They are sitting at their usual distance from the screen. Their shoulders are tilted to one side.": {
+      "choice": "tilted",
+      "probabilities": {
+        "upright": 0.3338398867004223,
+        "slouching": 0.12489974274595936,
+        "leaning_in": 0.07476710350383198,
+        "tilted": 0.4664932670497862
+      }
+    },
+    "The person's head is at its normal upright height. They are leaning slightly toward the screen. Their shoulders are level.": {
+      "choice": "upright",
+      "probabilities": {
+        "upright": 0.4468403802961837,
+        "slouching": 0.1775364096216579,
+        "leaning_in": 0.21044550811011917,
+        "tilted": 0.16517770197203932
+      }
+    },
+    "The person's head is at its normal upright height. They are leaning slightly toward the screen. Their shoulders are tilted to one side.": {
+      "choice": "tilted",
+      "probabilities": {
+        "upright": 0.20651756172763744,
+        "slouching": 0.13300529939845393,
+        "leaning_in": 0.1290954495366142,
+        "tilted": 0.5313816893372945
+      }
+    },
+    "The person's head is at its normal upright height. They are leaning far forward toward the screen. Their shoulders are level.": {
+      "choice": "leaning_in",
+      "probabilities": {
+        "upright": 0.18784592129285496,
+        "slouching": 0.08790595041180731,
+        "leaning_in": 0.6688786999590228,
+        "tilted": 0.055369428336314926
+      }
+    },
+    "The person's head is at its normal upright height. They are leaning far forward toward the screen. Their shoulders are tilted to one side.": {
+      "choice": "leaning_in",
+      "probabilities": {
+        "upright": 0.10932221595354821,
+        "slouching": 0.08418922830114542,
+        "leaning_in": 0.5166547725239811,
+        "tilted": 0.28983378322132525
+      }
+    },
+    "The person's head has sunk slightly toward their shoulders. They are sitting at their usual distance from the screen. Their shoulders are level.": {
+      "choice": "slouching",
+      "probabilities": {
+        "upright": 0.34950853810758353,
+        "slouching": 0.3890242612222999,
+        "leaning_in": 0.09129408099301142,
+        "tilted": 0.1701731196771052
+      }
+    },
+    "The person's head has sunk slightly toward their shoulders. They are sitting at their usual distance from the screen. Their shoulders are tilted to one side.": {
+      "choice": "tilted",
+      "probabilities": {
+        "upright": 0.24763069402577018,
+        "slouching": 0.22523898365790518,
+        "leaning_in": 0.07532503106813622,
+        "tilted": 0.4518052912481886
+      }
+    },
+    "The person's head has sunk slightly toward their shoulders. They are leaning slightly toward the screen. Their shoulders are level.": {
+      "choice": "slouching",
+      "probabilities": {
+        "upright": 0.07460992478591918,
+        "slouching": 0.5256613769750088,
+        "leaning_in": 0.20090450966148365,
+        "tilted": 0.1988241885775883
+      }
+    },
+    "The person's head has sunk slightly toward their shoulders. They are leaning slightly toward the screen. Their shoulders are tilted to one side.": {
+      "choice": "tilted",
+      "probabilities": {
+        "upright": 0.05621702577168786,
+        "slouching": 0.246870321449926,
+        "leaning_in": 0.12458985360651748,
+        "tilted": 0.5723227991718687
+      }
+    },
+    "The person's head has sunk slightly toward their shoulders. They are leaning far forward toward the screen. Their shoulders are level.": {
+      "choice": "leaning_in",
+      "probabilities": {
+        "upright": 0.049086702159325174,
+        "slouching": 0.2576831970053923,
+        "leaning_in": 0.6241624719164903,
+        "tilted": 0.06906762891879212
+      }
+    },
+    "The person's head has sunk slightly toward their shoulders. They are leaning far forward toward the screen. Their shoulders are tilted to one side.": {
+      "choice": "leaning_in",
+      "probabilities": {
+        "upright": 0.050945511954970366,
+        "slouching": 0.18373609837946403,
+        "leaning_in": 0.4187660823682257,
+        "tilted": 0.34655230729733993
+      }
+    },
+    "The person's head has sunk well down toward their shoulders. They are sitting at their usual distance from the screen. Their shoulders are level.": {
+      "choice": "slouching",
+      "probabilities": {
+        "upright": 0.2984382022609495,
+        "slouching": 0.48997754535495075,
+        "leaning_in": 0.0702858189373912,
+        "tilted": 0.1412984334467084
+      }
+    },
+    "The person's head has sunk well down toward their shoulders. They are sitting at their usual distance from the screen. Their shoulders are tilted to one side.": {
+      "choice": "tilted",
+      "probabilities": {
+        "upright": 0.22617378206739586,
+        "slouching": 0.2538967583376238,
+        "leaning_in": 0.06767703354648605,
+        "tilted": 0.4522524260484943
+      }
+    },
+    "The person's head has sunk well down toward their shoulders. They are leaning slightly toward the screen. Their shoulders are level.": {
+      "choice": "slouching",
+      "probabilities": {
+        "upright": 0.10031926455973988,
+        "slouching": 0.611009886356976,
+        "leaning_in": 0.1306314937816032,
+        "tilted": 0.15803935530168095
+      }
+    },
+    "The person's head has sunk well down toward their shoulders. They are leaning slightly toward the screen. Their shoulders are tilted to one side.": {
+      "choice": "tilted",
+      "probabilities": {
+        "upright": 0.0801276575040585,
+        "slouching": 0.27348237251076085,
+        "leaning_in": 0.09616818069769563,
+        "tilted": 0.550221789287485
+      }
+    },
+    "The person's head has sunk well down toward their shoulders. They are leaning far forward toward the screen. Their shoulders are level.": {
+      "choice": "leaning_in",
+      "probabilities": {
+        "upright": 0.07024150062148576,
+        "slouching": 0.33098395146282855,
+        "leaning_in": 0.529561683556854,
+        "tilted": 0.06921286435883169
+      }
+    },
+    "The person's head has sunk well down toward their shoulders. They are leaning far forward toward the screen. Their shoulders are tilted to one side.": {
+      "choice": "tilted",
+      "probabilities": {
+        "upright": 0.06575667388448271,
+        "slouching": 0.19917732647711606,
+        "leaning_in": 0.3523877490863193,
+        "tilted": 0.38267825055208193
+      }
+    },
+    "The person's head has sunk far down toward their shoulders, slumped low in the chair. They are sitting at their usual distance from the screen. Their shoulders are level.": {
+      "choice": "slouching",
+      "probabilities": {
+        "upright": 0.13095442784389985,
+        "slouching": 0.6764579144756505,
+        "leaning_in": 0.05738451209015673,
+        "tilted": 0.1352031455902928
+      }
+    },
+    "The person's head has sunk far down toward their shoulders, slumped low in the chair. They are sitting at their usual distance from the screen. Their shoulders are tilted to one side.": {
+      "choice": "slouching",
+      "probabilities": {
+        "upright": 0.13387010013493492,
+        "slouching": 0.5168064409152859,
+        "leaning_in": 0.056442300744366,
+        "tilted": 0.2928811582054132
+      }
+    },
+    "The person's head has sunk far down toward their shoulders, slumped low in the chair. They are leaning slightly toward the screen. Their shoulders are level.": {
+      "choice": "slouching",
+      "probabilities": {
+        "upright": 0.05322424703203717,
+        "slouching": 0.7128669145000253,
+        "leaning_in": 0.09053491525494153,
+        "tilted": 0.143373923212996
+      }
+    },
+    "The person's head has sunk far down toward their shoulders, slumped low in the chair. They are leaning slightly toward the screen. Their shoulders are tilted to one side.": {
+      "choice": "slouching",
+      "probabilities": {
+        "upright": 0.05126630797479701,
+        "slouching": 0.5120972314047819,
+        "leaning_in": 0.06737702676030051,
+        "tilted": 0.36925943386012056
+      }
+    },
+    "The person's head has sunk far down toward their shoulders, slumped low in the chair. They are leaning far forward toward the screen. Their shoulders are level.": {
+      "choice": "slouching",
+      "probabilities": {
+        "upright": 0.05418823502994943,
+        "slouching": 0.6207309124786762,
+        "leaning_in": 0.248784925246921,
+        "tilted": 0.07629592724445321
+      }
+    },
+    "The person's head has sunk far down toward their shoulders, slumped low in the chair. They are leaning far forward toward the screen. Their shoulders are tilted to one side.": {
+      "choice": "slouching",
+      "probabilities": {
+        "upright": 0.05698962134601045,
+        "slouching": 0.4597189583903894,
+        "leaning_in": 0.19082685245554407,
+        "tilted": 0.2924645678080562
+      }
+    }
+  },
+  "phone": {
+    "Webcam observation: a person is at the desk facing the screen. No phone is visible.": 0.3443005078245974,
+    "Webcam observation: a person is at the desk facing the screen. A phone is lying on the desk.": 0.3472381195873375,
+    "Webcam observation: a person is at the desk facing the screen. A phone is visible in the person's hands.": 0.7512101173206577,
+    "Webcam observation: a person is at the desk facing the screen. A phone is held up near the person's face.": 0.6799956181679986,
+    "Webcam observation: a person is at the desk looking down. No phone is visible.": 0.4035544132619763,
+    "Webcam observation: a person is at the desk looking down. A phone is lying on the desk.": 0.36722409152665164,
+    "Webcam observation: a person is at the desk looking down. A phone is visible in the person's hands.": 0.7364839567933039,
+    "Webcam observation: a person is at the desk looking down. A phone is held up near the person's face.": 0.6821476986969129
+  }
+}
